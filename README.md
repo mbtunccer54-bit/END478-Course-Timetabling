@@ -1,5 +1,10 @@
 # END 478E — Course Timetabling Optimization
 
+![Python](https://img.shields.io/badge/Python-3.10+-blue.svg)
+![License](https://img.shields.io/badge/License-MIT-green.svg)
+![Tests](https://img.shields.io/badge/tests-14%2F14%20passing-brightgreen.svg)
+![Solver](https://img.shields.io/badge/solver-PuLP%20%2B%20CBC-orange.svg)
+
 Mixed Integer Linear Programming (MILP) model for optimizing the **spring-term
 course schedule** (classroom + time-slot assignment) of the Industrial
 Engineering department at Istanbul Technical University, built with
@@ -118,14 +123,32 @@ Add `--verbose` for DEBUG logging.
 | `outputs/plots/*.png` | Heatmaps, preference/utilization/cohort/Pareto figures (300 DPI). |
 | `outputs/solutions/*.parquet` | Machine-readable solution per scenario. |
 
-## Results Highlights (production scenario `combined_default`)
+## Key Results
 
-- **211 / 211** courses scheduled; all hard constraints satisfied (14/14 tests pass).
-- **Preference satisfaction:** pref_1 = **81.5%**, pref_1+pref_2 = **98.6%**.
-- **Rooms used:** **30** (fewest across scenarios); mean utilization 73.6%.
-- **Capacity waste:** 2623 seats; balanced slot load (std 2.11).
-- **Tight cohorts solved:** ISL semesters 4 and 6 (8 compulsory courses each) each
-  placed in 8 distinct slots.
+Production scenario `combined_default` (α=10, β=1, γ=5, δ=2):
+
+| Metric | Value |
+|--------|-------|
+| Courses scheduled | 211/211 |
+| Top-3 preference satisfaction | 98.6% |
+| First-preference satisfaction | 81.5% |
+| Rooms used | 30/34 |
+| Constraints validated | 14/14 pytest |
+| Critical cohorts (ISL sem4/sem6) | Resolved |
+
+## Visualizations
+
+**Compulsory cohorts and their assigned slots** (red boxes = the tight ISL sem4/sem6 cohorts, 8 courses each, resolved into 8 distinct slots):
+
+![Cohort View](outputs/plots/cohort_view.png)
+
+**Room × time-slot utilization** (white = unused):
+
+![Room-Slot Heatmap](outputs/plots/slot_room_heatmap.png)
+
+**Objective trade-off across scenarios** (red circle = chosen production scenario):
+
+![Objective Pareto](outputs/plots/objective_pareto.png)
 
 ## Data Notes
 
@@ -151,4 +174,11 @@ Add `--verbose` for DEBUG logging.
 
 ## License
 
-MIT
+MIT — see [LICENSE](LICENSE).
+
+## Author
+
+**mbtunccer54-bit** — [github.com/mbtunccer54-bit](https://github.com/mbtunccer54-bit)
+
+Industrial Engineering, Istanbul Technical University · END 478E *Applied
+Optimization Models* term project.
