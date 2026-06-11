@@ -36,8 +36,6 @@ CLASSROOMS_FILE: Path = DATA_DIR / "Classrooms.txt"
 OFFERINGS_FILE: Path = DATA_DIR / "Offerings.txt"
 CURRICULUM_FILE: Path = DATA_DIR / "Curriculum.txt"
 
-SCHEDULE_XLSX: Path = OUTPUT_DIR / "schedule.xlsx"
-
 # --------------------------------------------------------------------------- #
 # File encodings
 # --------------------------------------------------------------------------- #
@@ -71,11 +69,6 @@ TIME_SLOTS: Dict[int, str] = {
 ALL_SLOTS: List[int] = list(TIME_SLOTS.keys())
 VALID_PREF_MIN: int = 1
 VALID_PREF_MAX: int = 9
-
-# --------------------------------------------------------------------------- #
-# Computer-lab rooms (also detectable via `special == "computer lab"`)
-# --------------------------------------------------------------------------- #
-COMPUTER_LAB_ROOMS: Set[str] = {"ISB 101", "ISB 110", "MSB B20"}
 
 # --------------------------------------------------------------------------- #
 # Program groupings (used by the cohort / level conflict constraints)
@@ -165,7 +158,6 @@ NUM_SLOTS: int = len(ALL_SLOTS)
 # Solver defaults
 # --------------------------------------------------------------------------- #
 SOLVER_TIME_LIMIT: int = 300  # seconds
-SOLVER_NAME: str = "CBC"
 
 # Solver selection: "auto" tries Gurobi (via gurobipy) first, then falls back to
 # CBC; "gurobi" / "cbc" force a specific backend.
