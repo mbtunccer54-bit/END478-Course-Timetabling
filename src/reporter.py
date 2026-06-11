@@ -559,6 +559,74 @@ def generate_report(production: str = "combined_default", dataset: Optional[Data
     return outputs
 
 
+def export_offerings_solution(
+    production: str = "combined_default", dataset: Optional[Dataset] = None
+) -> dict:
+    """Append Slot + Room columns to the original Offerings file (submission format).
+
+    Produces the exact deliverable requested for Ninova: the original
+    ``Offerings.txt`` with two appended columns —
+
+        ... pref_1  pref_2  pref_3  Slot  Room
+
+    One row per offering. Split courses list every room (with the seat share in
+    parentheses); pool / slot-only courses get ``-`` for the room.
+
+    Outputs both a tab-separated ``.txt`` (same cp1254 encoding as the source,
+    so Turkish names stay intact) and a convenience ``.xlsx``.
+    """
+    dataset = dataset or build_dataset()
+    sol = load_production_solution(production)
+
+    slot_of: Dict[str, int] = {}
+    rooms_of: Dict[str, List[str]] = {}
+    for _, r in sol.iterrows():
+        cid = r["course_id"]
+        slot_of[cid] = int(r["slot"])
+        if r["room"] != NO_ROOM:
+            share = int(r["split_share"]) if pd.notna(r["split_share"]) else None
+            label = f"{r['room']}({share})" if (r["is_split"] and share is not None) else r["room"]
+            rooms_of.setdefault(cid, []).append(label)
+
+    def room_str(cid: str) -> str:
+        rs = rooms_of.get(cid)
+        return " + ".join(sorted(rs)) if rs else "-"
+
+    # ---- faithful .txt (append to the raw source, same encoding) -------- #
+    enc = config.FILE_ENCODINGS["offerings"]
+    lines = config.OFFERINGS_FILE.read_text(encoding=enc).splitlines()
+    out_lines = [lines[0].rstrip("\r\n") + "\tSlot\tRoom"]
+    for line in lines[1:]:
+        if not line.strip():
+            continue
+        cid = line.split("\t")[0].strip()
+        out_lines.append(f"{line.rstrip()}\t{slot_of.get(cid, '')}\t{room_str(cid)}")
+    txt_path = config.OUTPUT_DIR / "Offerings_solution.txt"
+    txt_path.write_text("\n".join(out_lines) + "\n", encoding=enc)
+
+    # ---- convenience .xlsx ---------------------------------------------- #
+    off = dataset.offerings
+    rows = []
+    for _, r in off.iterrows():
+        cid = r["offering_id"]
+        rows.append({
+            "ID": cid,
+            "course_code": r["course_code"],
+            "instructor_1": r["instructor_1"],
+            "instructor_2": r["instructor_2"],
+            "pref_1": int(r["pref_1"]) if pd.notna(r["pref_1"]) else "",
+            "pref_2": int(r["pref_2"]) if pd.notna(r["pref_2"]) else "",
+            "pref_3": int(r["pref_3"]) if pd.notna(r["pref_3"]) else "",
+            "Slot": slot_of.get(cid, ""),
+            "Room": room_str(cid),
+        })
+    xlsx_path = config.OUTPUT_DIR / "Offerings_solution.xlsx"
+    pd.DataFrame(rows).to_excel(xlsx_path, index=False)
+
+    logger.info("Saved %s and %s (%d offerings)", txt_path.name, xlsx_path.name, len(out_lines) - 1)
+    return {"txt": txt_path, "xlsx": xlsx_path}
+
+
 if __name__ == "__main__":
     from .data_loader import setup_logging
 
