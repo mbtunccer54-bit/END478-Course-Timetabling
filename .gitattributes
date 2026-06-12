@@ -1,0 +1,11 @@
+# GitHub Linguist configuration — keep Python as the dominant language.
+
+# The EDA notebook is large (embedded figures); treat notebooks as
+# documentation so they are excluded from the language statistics.
+*.ipynb linguist-documentation
+
+# Showcase artifacts are generated output, not source code.
+outputs/** linguist-generated
+
+# Raw data dumps shouldn't be counted as code.
+data/*.txt linguist-vendored

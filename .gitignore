@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+.pytest_cache/
+
+# Virtual environment
+.venv/
+venv/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Editors / OS / tooling
+.vscode/
+.idea/
+.claude/
+.DS_Store
+Thumbs.db
+
+# Original raw data dumps at repo root (canonical copies live in data/)
+*(1).txt
+
+# Logs
+*.log
+logs/
+
+# Outputs: KEEP the small showcase results (xlsx, plots, solutions) in the repo,
+# but exclude regenerable solver logs and the captured run console output.
+outputs/solver_logs/*.log
+outputs/run_all_scenarios.out
