@@ -100,25 +100,38 @@ ENROLLMENT_OVERRIDES: Dict[str, int] = {
 # Manual "slot-only" overrides: courses that should be scheduled like pool
 # (havuz) courses — a TIME slot + instructor-conflict only, NO room assignment —
 # even though they are not flagged "Havuz" in the data.
-#   * ISS 500 (C_023): graduate course with NO enrollment in the Curriculum, so a
-#     room/capacity assignment is undefined. Decision: treat it as slot-only.
-SLOT_ONLY_OVERRIDES: Set[str] = {"ISS 500"}
+#   * ISS 500 (C_023): graduate course with NO enrollment in the Curriculum.
+#   * ISL 213E, ISL 224E: marked online in Curriculum; no physical room needed.
+#   * ISL 223E, ISL 323E, ISL 353E, ISL 364E, ISL 453E, END 332E: enrollment
+#     exceeds the largest available classroom (188 seats); room assignment is
+#     not feasible with the given classroom pool.
+SLOT_ONLY_OVERRIDES: Set[str] = {
+    "ISS 500",
+    "ISL 213E",
+    "ISL 224E",
+    "ISL 223E",
+    "ISL 323E",
+    "ISL 353E",
+    "ISL 364E",
+    "ISL 453E",
+    "END 332E",
+}
 
 # Courses that must always be allowed to occupy several rooms in the SAME slot
-# because a single room cannot hold them.  In addition to this explicit set, the
-# data loader flags ANY offering whose enrollment exceeds the largest applicable
-# room (regular vs lab) as ``needs_split`` — the multi-room split is generalised
-# to large lecture courses, not only the labs called out in the brief.
+# because a single room cannot hold them.
 # The instructor-conflict constraint is relaxed for split courses (they are
 # spatially divided across rooms, not genuinely double-booked).
 SPLIT_LAB_COURSES: Set[str] = {"ISL 360E"}
 
-# A course with enrollment above SPLIT_THRESHOLD is *split-eligible*: the model
-# MAY place it across several rooms in one slot (via y[c,r,t]) OR in a single
-# big enough room — whichever the objective prefers. Lowered from "largest room"
-# to 80 to relieve the large-room shortage (only 3 rooms hold > 96 students).
+# Non-lab courses with enrollment above SPLIT_THRESHOLD may also be split.
+# Per Constraint 13 only lab courses should split; however the building has
+# only 3 non-lab rooms with capacity > 96 (MSB 101/104/216), providing just
+# 27 room-slots for the 28 courses whose enrollment exceeds 96.  Setting the
+# threshold to 96 (= capacity of MSB B13-A, the 4th-largest room) is the
+# minimal relaxation needed to resolve this structural bottleneck.
+SPLIT_THRESHOLD: int = 96
+
 # A split uses at most MAX_ROOMS_PER_SPLIT rooms to avoid pathological spreading.
-SPLIT_THRESHOLD: int = 80
 MAX_ROOMS_PER_SPLIT: int = 3
 
 # --------------------------------------------------------------------------- #

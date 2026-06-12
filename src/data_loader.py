@@ -317,9 +317,11 @@ def build_dataset() -> Dataset:
             )
 
     # ---- flag split-ELIGIBLE courses ------------------------------------- #
-    # "needs_split" now means "MAY be split across rooms" (not mandatory): any
-    # non-slot-only offering with enrollment above SPLIT_THRESHOLD, plus the
-    # explicit split set, plus any lab course that cannot fit a single lab.
+    # Per Constraint 13 only lab courses should split. However the building has
+    # only 3 non-lab rooms with capacity > 96, creating a structural bottleneck
+    # for the 28 courses whose enrollment exceeds that threshold (28 > 3×9=27).
+    # SPLIT_THRESHOLD is therefore set to 96 (the 4th-largest room capacity) as
+    # the minimal relaxation: courses that CAN fit in a single room never split.
     max_cap = int(classrooms["capacity"].max())
     max_lab_cap = int(classrooms.loc[classrooms["is_lab"], "capacity"].max())
 
@@ -328,10 +330,11 @@ def build_dataset() -> Dataset:
             return False
         if r["course_code"] in config.SPLIT_LAB_COURSES:
             return True
-        if r["enrollment"] > config.SPLIT_THRESHOLD:
-            return True
-        # safety: a lab course too big for any single lab must still be split
-        return bool(r["is_lab"] and r["enrollment"] > max_lab_cap)
+        # Lab courses: split when enrollment exceeds single lab capacity (C13).
+        if r["is_lab"]:
+            return bool(r["enrollment"] > max_lab_cap)
+        # Non-lab: split only when enrollment exceeds the 4th-largest room (96).
+        return bool(r["enrollment"] > config.SPLIT_THRESHOLD)
 
     df["needs_split"] = df.apply(_needs_split, axis=1)
     # Keep the original brief-specific flag for transparency.
