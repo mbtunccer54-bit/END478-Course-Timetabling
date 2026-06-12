@@ -99,10 +99,12 @@ def _enrich(sol: pd.DataFrame, dataset: Dataset) -> pd.DataFrame:
     sem = {r["offering_id"]: _sem_first(r["semesters"]) for _, r in off.iterrows()}
     comp = {r["offering_id"]: bool(r["is_compulsory"]) for _, r in off.iterrows()}
 
+    reason = {r["offering_id"]: r.get("slot_only_reason", "") for _, r in off.iterrows()}
     df = sol.copy()
     df["program"] = df["course_id"].map(prog)
     df["semester"] = df["course_id"].map(sem)
     df["is_compulsory"] = df["course_id"].map(comp)
+    df["slot_only_reason"] = df["course_id"].map(reason).fillna("")
     df["used_seats"] = np.where(df["is_split"], df["split_share"], df["enrollment"])
     df["utilization"] = np.where(
         df["room"] != NO_ROOM, 100 * df["used_seats"] / df["capacity"], np.nan
@@ -138,6 +140,12 @@ def build_master_schedule(df: pd.DataFrame, dataset: Dataset) -> Path:
 
     # ---- Overview sheet (one row per course) ----------------------------- #
     ws = wb.create_sheet("Overview")
+    _REASON_LABEL = {
+        "online": "online course",
+        "capacity": "enrollment > max room capacity",
+        "havuz": "pool (havuz) course",
+        "override": "no enrollment data",
+    }
     agg = (
         df.groupby("course_id")
         .agg(
@@ -151,6 +159,7 @@ def build_master_schedule(df: pd.DataFrame, dataset: Dataset) -> Path:
             enrollment=("enrollment", "first"),
             pref_rank=("pref_rank", "first"),
             is_split=("is_split", "first"),
+            slot_only_reason=("slot_only_reason", "first"),
         )
         .reset_index()
     )
@@ -159,9 +168,10 @@ def build_master_schedule(df: pd.DataFrame, dataset: Dataset) -> Path:
         (100 * agg["enrollment"] / agg["capacity"]).round(1),
         np.nan,
     )
+    agg["no_room_reason"] = agg["slot_only_reason"].map(_REASON_LABEL).fillna("")
     overview_cols = [
         "course_code", "instructor", "program", "slot", "slot_label",
-        "rooms", "capacity", "enrollment", "utilization_%", "pref_rank", "is_split",
+        "rooms", "no_room_reason", "capacity", "enrollment", "utilization_%", "pref_rank", "is_split",
     ]
     ws.append(overview_cols)
     for _, r in agg.sort_values(["slot", "course_code"]).iterrows():
@@ -179,6 +189,7 @@ def build_master_schedule(df: pd.DataFrame, dataset: Dataset) -> Path:
     for j, c in enumerate(overview_cols, 1):
         ws.column_dimensions[get_column_letter(j)].width = max(11, len(c) + 2)
     ws.column_dimensions["B"].width = 26
+    ws.column_dimensions["G"].width = 34  # no_room_reason column
 
     # ---- one sheet per slot --------------------------------------------- #
     cols = ["Room", "Capacity", "Course", "Instructor", "Enroll", "Util%", "Note"]
@@ -225,17 +236,24 @@ def build_master_schedule(df: pd.DataFrame, dataset: Dataset) -> Path:
         # slot-only section
         so = df[(df["slot"] == t) & (df["room"] == NO_ROOM)]
         if not so.empty:
+            _REASON_LABEL = {
+                "online": "online course",
+                "capacity": "enrollment > max room capacity",
+                "havuz": "pool (havuz) course",
+                "override": "no enrollment data",
+            }
             ws.append([])
             ws.append(["Slot-only courses (no room)"])
             ws.cell(ws.max_row, 1).font = bold
-            ws.append(["Course", "Instructor", "Enroll"])
+            ws.append(["Course", "Instructor", "Enroll", "Reason (no room)"])
             for cell in ws[ws.max_row]:
                 cell.font = bold
             for _, r in so.iterrows():
                 enr = int(r["enrollment"]) if pd.notna(r["enrollment"]) else ""
-                ws.append([r["course_code"], r["instructor"], enr])
+                reason_lbl = _REASON_LABEL.get(r.get("slot_only_reason", ""), "")
+                ws.append([r["course_code"], r["instructor"], enr, reason_lbl])
 
-        widths = [12, 9, 16, 26, 8, 7, 9]
+        widths = [12, 9, 16, 26, 8, 7, 9, 32]
         for j, w in enumerate(widths, 1):
             ws.column_dimensions[get_column_letter(j)].width = w
 

@@ -207,6 +207,7 @@ def _aggregate_curriculum(curr: pd.DataFrame) -> Dict[str, dict]:
             "enrollment": grp["enrollment"].max(),  # NaN if all missing
             "is_compulsory": bool(types & _COMPULSORY_TYPES),
             "is_lab": bool(grp["special"].fillna("").str.lower().eq("computer lab").any()),
+            "is_online": bool(grp["special"].fillna("").str.lower().eq("online").any()),
             "is_havuz_curr": config.HAVUZ_PROGRAM_LABEL in programs,
             "is_graduate": ("Graduate" in levels)
             or bool({p for p in programs} & config.GRADUATE_PROGRAMS),
@@ -270,6 +271,7 @@ def build_dataset() -> Dataset:
                 "enrollment_total": rec.get("enrollment"),
                 "is_compulsory": bool(rec.get("is_compulsory", False)),
                 "is_lab": bool(rec.get("is_lab", False)),
+                "is_online": bool(rec.get("is_online", False)),
                 "is_havuz": is_havuz,
                 "is_graduate": bool(rec.get("is_graduate", False)),
                 "is_split_lab": (row["course_code"] in config.SPLIT_LAB_COURSES),
@@ -287,6 +289,22 @@ def build_dataset() -> Dataset:
     forced = df["course_code"].isin(config.SLOT_ONLY_OVERRIDES).sum()
     if forced:
         logger.info("%d offering(s) forced to slot-only via override.", int(forced))
+
+    # ---- reason a course is slot-only (shown in the Excel output) -------- #
+    _max_room_cap = int(classrooms["capacity"].max())
+
+    def _slot_only_reason(r: pd.Series) -> str:
+        if not r["is_slot_only"]:
+            return ""
+        if r["is_havuz"]:
+            return "havuz"
+        if r["is_online"]:
+            return "online"
+        if pd.notna(r["enrollment_total"]) and r["enrollment_total"] > _max_room_cap:
+            return "capacity"
+        return "override"
+
+    df["slot_only_reason"] = df.apply(_slot_only_reason, axis=1)
 
     # ---- per-section enrollment ------------------------------------------ #
     # The Curriculum lists ONE enrollment per course code; when a course is
@@ -317,11 +335,9 @@ def build_dataset() -> Dataset:
             )
 
     # ---- flag split-ELIGIBLE courses ------------------------------------- #
-    # Per Constraint 13 only lab courses should split. However the building has
-    # only 3 non-lab rooms with capacity > 96, creating a structural bottleneck
-    # for the 28 courses whose enrollment exceeds that threshold (28 > 3×9=27).
-    # SPLIT_THRESHOLD is therefore set to 96 (the 4th-largest room capacity) as
-    # the minimal relaxation: courses that CAN fit in a single room never split.
+    # Per Constraint 13: ONLY computer lab courses whose enrollment exceeds the
+    # capacity of a single lab room may be split across multiple labs in the
+    # same time slot.  Non-lab courses are never split regardless of enrollment.
     max_cap = int(classrooms["capacity"].max())
     max_lab_cap = int(classrooms.loc[classrooms["is_lab"], "capacity"].max())
 
@@ -330,11 +346,8 @@ def build_dataset() -> Dataset:
             return False
         if r["course_code"] in config.SPLIT_LAB_COURSES:
             return True
-        # Lab courses: split when enrollment exceeds single lab capacity (C13).
-        if r["is_lab"]:
-            return bool(r["enrollment"] > max_lab_cap)
-        # Non-lab: split only when enrollment exceeds the 4th-largest room (96).
-        return bool(r["enrollment"] > config.SPLIT_THRESHOLD)
+        # Only lab courses may be split (Constraint 13).
+        return bool(r["is_lab"] and r["enrollment"] > max_lab_cap)
 
     df["needs_split"] = df.apply(_needs_split, axis=1)
     # Keep the original brief-specific flag for transparency.

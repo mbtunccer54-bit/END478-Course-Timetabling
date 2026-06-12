@@ -90,7 +90,7 @@ def cmd_solve(args: argparse.Namespace) -> int:
 
 def cmd_report(_: argparse.Namespace) -> int:
     """Generate Excel + PNG deliverables for the production solution."""
-    from src.reporter import generate_report
+    from src.reporter import export_offerings_solution, generate_report
 
     _banner("Building report deliverables")
     sol_path = config.SOLUTIONS_DIR / "combined_default.parquet"
@@ -99,12 +99,15 @@ def cmd_report(_: argparse.Namespace) -> int:
               "'python main.py solve --scenario combined_default' first.")
         return 1
     out = generate_report()
+    exp = export_offerings_solution()
     print("\nGenerated:")
     for k, v in out.items():
         if isinstance(v, list):
             print(f"  {k}: {len(v)} files in outputs/plots/")
         else:
             print(f"  {k}: {Path(v).name}")
+    print(f"  offerings_solution_txt: {Path(exp['txt']).name}")
+    print(f"  offerings_solution_xlsx: {Path(exp['xlsx']).name}")
     return 0
 
 

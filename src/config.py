@@ -115,6 +115,7 @@ SLOT_ONLY_OVERRIDES: Set[str] = {
     "ISL 364E",
     "ISL 453E",
     "END 332E",
+    "END 201E",   # marked online in Curriculum
 }
 
 # Courses that must always be allowed to occupy several rooms in the SAME slot
@@ -123,15 +124,7 @@ SLOT_ONLY_OVERRIDES: Set[str] = {
 # spatially divided across rooms, not genuinely double-booked).
 SPLIT_LAB_COURSES: Set[str] = {"ISL 360E"}
 
-# Non-lab courses with enrollment above SPLIT_THRESHOLD may also be split.
-# Per Constraint 13 only lab courses should split; however the building has
-# only 3 non-lab rooms with capacity > 96 (MSB 101/104/216), providing just
-# 27 room-slots for the 28 courses whose enrollment exceeds 96.  Setting the
-# threshold to 96 (= capacity of MSB B13-A, the 4th-largest room) is the
-# minimal relaxation needed to resolve this structural bottleneck.
-SPLIT_THRESHOLD: int = 96
-
-# A split uses at most MAX_ROOMS_PER_SPLIT rooms to avoid pathological spreading.
+# A split uses at most MAX_ROOMS_PER_SPLIT lab rooms per slot.
 MAX_ROOMS_PER_SPLIT: int = 3
 
 # --------------------------------------------------------------------------- #
