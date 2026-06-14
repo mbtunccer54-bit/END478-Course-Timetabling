@@ -14,7 +14,7 @@ import pandas as pd
 from src import config
 
 NO_ROOM = "(no room)"
-TOTAL_OFFERINGS = 211
+TOTAL_OFFERINGS = 210
 
 
 # --------------------------------------------------------------------------- #

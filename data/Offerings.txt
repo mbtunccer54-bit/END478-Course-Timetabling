@@ -8,20 +8,19 @@ C_006	BVA 505E	Baþar Öztayþi		3	6	4
 C_007	BVA 508E	Sefer Baday		9	5	8
 C_008	ISL 333E	Cumhur EKÝNCÝ		3	2	8
 C_009	BUS 207E	Cumhur EKÝNCÝ		1	6	7
-C_010	ISL 333E	Kaya TOKMAKÇIOÐLU 		2	1	4
+C_010	ISL 333E	Kaya TOKMAKÇIOÐLU 		2	1	9
 C_011	BUS 307E	Kaya TOKMAKÇIOÐLU 		3	9	7
 C_012	ISS 534E	Kaya TOKMAKÇIOÐLU 		6	8	5
 C_013	END 331	Özgür Kabak		5	1	7
 C_014	IND 331E	Özgür Kabak		3	8	9
 C_015	ISL 224E	Oktay TAÞ 		1	2	8
-C_016	BUS 202	Oktay TAÞ 		7	6	9
+C_016	BUS 202E	Oktay TAÞ 		7	6	9
 C_017	ISS 504E	Oktay TAÞ 		3	4	5
 C_018	BVA 501E	Süha Tuna		5	3	2
 C_019	VBA 224E	Mehmet Yasin Ulukuþ		6	1	5
 C_020	SED 305	Mehmet Yasin Ulukuþ		2	3	7
 C_021	BVA 529E	Mehmet Yasin Ulukuþ		4	8	9
 C_022	ISL 506	Ferhan ÇEBÝ 		4	1	3
-C_023	ISS 500	Ferhan ÇEBÝ 		2	8	5
 C_024	SED 318 	Yusuf Ýlker Topcu		3	2	1
 C_025	END 575E	Yusuf Ýlker Topcu		4	8	5
 C_026	END 112E 	Tufan Vehbi Koç		7	2	3
@@ -46,7 +45,7 @@ C_044	END 616E	Þule Itýr Satoðlu		2	1	5
 C_045	ISL 360E	Elif KARAOSMANOÐLU		6	2	1
 C_046	BUS 311E	Elif KARAOSMANOÐLU		5	3	7
 C_047	ISS 532E	Elif KARAOSMANOÐLU		4	9	8
-C_048	ISL 244E	Derya Gültekin	Ýpek Ýlkkaracan Ajas	4	2	3
+C_048	ISL 244E	Derya Gültekin	Ýpek Ýlkkaracan Ajas	4	1	9
 C_049	ISL 244E	Derya Gültekin	Ýpek Ýlkkaracan Ajas	5	8	6
 C_050	EFN 202E	Derya Gültekin		9	3	7
 C_051	END 412E	Gaye Karaçay Aydýn		7	6	2
@@ -69,7 +68,7 @@ C_067	END 620	Umut Asan		6	2	3
 C_068	MHY 504E	Umut Asan		8	4	1
 C_069	ISL 223E	Hür Bersam SÝDAL		7	8	6
 C_070	ISS 502	Hür Bersam SÝDAL		1	9	5
-C_071	BIL 113E	Osman TAYLAN		7	5	4
+C_071	BIL 113E	Osman TAYLAN		7	5	1
 C_072	ISL 453E	Osman TAYLAN	Aziz Kemal Konyalýoðlu	2	3	1
 C_073	ISL 612E	Osman TAYLAN		6	9	8
 C_074	ECN 402E	Zehra ATÝK		4	3	1
@@ -180,8 +179,8 @@ C_178	END 374	Cahit Ali Bayraktar		1	5	6
 C_179	END 434	Cahit Ali Bayraktar		7	8	9
 C_180	END 577	Cahit Ali Bayraktar		6	5	3
 C_181	ISL 114E	Zeynep Erden BAYAZIT		4	1	9
-C_182	ISL 234E	Zeynep Erden BAYAZIT		2	5	6
-C_183	ISL 234E	Zeynep Erden BAYAZIT		3	8	7
+C_182	ISL 234E	Zeynep Erden BAYAZIT		2	4	6
+C_183	ISL 234E	Zeynep Erden BAYAZIT		3	9	7
 C_184	SUS 403E	Lütfiye Durak Ata	Börte Köse Mutlu	4	1	8
 C_185	END 443E	Çiðdem Kadaifçi		9	8	3
 C_186	ECN 314E	Erhan ÇETÝNKAYA 		8	4	5

@@ -106,16 +106,9 @@ ENROLLMENT_OVERRIDES: Dict[str, int] = {
 #     exceeds the largest available classroom (188 seats); room assignment is
 #     not feasible with the given classroom pool.
 SLOT_ONLY_OVERRIDES: Set[str] = {
-    "ISS 500",
-    "ISL 213E",
-    "ISL 224E",
-    "ISL 223E",
-    "ISL 323E",
-    "ISL 353E",
-    "ISL 364E",
-    "ISL 453E",
-    "END 332E",
-    "END 201E",   # marked online in Curriculum
+    "ISL 213E",   # online in Curriculum
+    "ISL 224E",   # online in Curriculum
+    "END 201E",   # online in Curriculum + enrollment > max room capacity
 }
 
 # Courses that must always be allowed to occupy several rooms in the SAME slot

@@ -410,6 +410,20 @@ def build_model(
             add("F4_overlap_link", ov >= pulp.lpSum(terms) - 1)
 
     # ----------------------------------------------------------------- #
+    # C14 — ISS graduate: at most 2 courses per slot (guideline §14).
+    # With 9 slots and ≤15 ISS courses, pigeonhole guarantees feasibility.
+    # ----------------------------------------------------------------- #
+    iss_courses = [
+        c for c in courses
+        if "ISS" in str(by_id[c].get("program_primary", ""))
+    ]
+    if iss_courses:
+        for t in slots:
+            terms = [w[(c, t)] for c in iss_courses if (c, t) in w]
+            if len(terms) > 2:
+                add("C14_iss_max2_per_slot", pulp.lpSum(terms) <= 2)
+
+    # ----------------------------------------------------------------- #
     # C11 — u[r] linking.
     # Aggregated big-M form (one constraint per room) instead of one per
     # (c,r,t): Σ_{c,t} x[c,r,t] ≤ |slots|·u[r].  C2 guarantees at most one

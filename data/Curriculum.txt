@@ -70,15 +70,15 @@ BVA 596E	Scien.Rese., Ethic&Seminar	BVA	Elective		34	Graduate
 EAS 112	Technical Drawing	SED	Compulsory	1	21	Undergraduate UOLP	computer lab
 ECN 102E	Principles of Macroeconomics	ECN	Compulsory	2	76	Undergraduate	
 ECN 103E	Markets and Ethics	ECN	Compulsory	1	92	Undergraduate	
-ECN 105E	Principles of Microeconomics	ECN	Compulsory	1	119	Undergraduate	
-ECN 201E	Intermediate Microeconomics	ECN	Compulsory	3	150	Undergraduate	
-ECN 202E	Intermediate Macroeconomics	ECN	Compulsory	4	148	Undergraduate	
+ECN 105E	Principles of Microeconomics	ECN	Compulsory	1	30	Undergraduate	
+ECN 201E	Intermediate Microeconomics	ECN	Compulsory	3	49	Undergraduate	
+ECN 202E	Intermediate Macroeconomics	ECN	Compulsory	4	91	Undergraduate	
 ECN 207E	Mathematical Economics	ECN	Compulsory	3	110	Undergraduate	
 ECN 208E	Public Economics	ECN	Compulsory	4	79	Undergraduate	
 ECN 210E	Financial Accounting	ECN	Compulsory	4	89	Undergraduate	
-ECN 211E	Statistical Meth. in Economics	ECN	Compulsory	3	96	Undergraduate	
+ECN 211E	Statistical Meth. in Economics	ECN	Compulsory	3	21	Undergraduate	
 ECN 212E	Statistics II	ECN	Compulsory	4		Undergraduate	
-ECN 301E	Econometrics I	ECN	Compulsory	5	118	Undergraduate	
+ECN 301E	Econometrics I	ECN	Compulsory	5	35	Undergraduate	
 ECN 302E	Econometrics II	ECN	Compulsory	6	77	Undergraduate	
 ECN 303E	Development Economics	ECN	Compulsory	5	81	Undergraduate	
 ECN 305E	Industrial Organisation	ECN	Compulsory	5	82	Undergraduate	
@@ -137,21 +137,21 @@ END 112E	Intr. to Manufacturing Systems	ENDE;END	Compulsory	2	151	Undergraduate
 END 113	Endüstri Müh.Giriş ve Etik	END	Compulsory	1	70	Undergraduate	
 END 113E	Int.to Industrial Eng.& Ethics	ENDE	Compulsory	1	78	Undergraduate	
 END 201E	Industrial Eng.Appl. in Python	ENDE;END	Compulsory	4	194	Undergraduate	online
-END 210	End. Müh.için Doğrusal Cebir	END	Compulsory	3	121	Undergraduate	
-END 210E	Linear Algebra for Indust.Eng.	ENDE	Compulsory	3	158	Undergraduate	
+END 210	End. Müh.için Doğrusal Cebir	END	Compulsory	3	42	Undergraduate	
+END 210E	Linear Algebra for Indust.Eng.	ENDE	Compulsory	3	60	Undergraduate	
 END 213E	Data Manag.in Industrial Syst.	ENDE;END	Compulsory	3	185	Undergraduate	online
 END 215	Sistem Düşüncesi ve Analizi	END	Compulsory	3	84	Undergraduate	
 END 215E	System Thinking and Analysis	ENDE	Compulsory	3	69	Undergraduate	
 END 232	İşbilim	END	Compulsory	4	55	Undergraduate	
-END 232E	Ergonomics	ENDE	Compulsory	4	115	Undergraduate	
+END 232E	Ergonomics	ENDE	Compulsory	4	57	Undergraduate	
 END 252E	Theory of Probability	ENDE;END	Compulsory	3	141	Undergraduate	
 END 305E	Data Analytics for Business	ENDE;END	Compulsory	5	217	Undergraduate	online
-END 308	Kalite Mühendisliği	END	Compulsory	6	124	Undergraduate	
+END 308	Kalite Mühendisliği	END	Compulsory	6	86	Undergraduate	
 END 308E	Quality Engineering	ENDE	Compulsory	6	93	Undergraduate	
 END 311	İstatistik	END	Compulsory	4	88	Undergraduate	
 END 311E	Statistics	ENDE	Compulsory	4	65	Undergraduate	
 END 312	Mühendislik Ekonomisi	END	Compulsory	6	64	Undergraduate	
-END 312E	Engineering Economics	ENDE	Compulsory	6	148	Undergraduate	
+END 312E	Engineering Economics	ENDE	Compulsory	6	84	Undergraduate	
 END 314	Hizmet Sistemleri	END	Elective			Undergraduate	
 END 314E	Service Systems	ENDE	Elective			Undergraduate	
 END 316	Grup Tekno & Esnek Üretim Sist	END	Elective			Undergraduate	
@@ -161,19 +161,19 @@ END 318	Sistem Dinamiği	END	Elective		14	Undergraduate
 END 318E	System Dynamics	ENDE	Elective			Undergraduate	
 END 319E	Cost Management	ENDE;END	Elective			Undergraduate	
 END 322	Sistem Simülasyonu	END	Compulsory	6	79	Undergraduate	
-END 322E	System Simulation	ENDE	Compulsory	6	150	Undergraduate	
+END 322E	System Simulation	ENDE	Compulsory	6	82	Undergraduate	
 END 327	Karar Teorisi	END	Elective			Undergraduate	
 END 327E	Decision Theory	ENDE	Elective		41	Undergraduate	
 END 329E	Quality Management Tools&Tech.	ENDE;END	Elective		43	Undergraduate	
 END 331	Yöneylem Araştırması I	END	Compulsory	4	96	Undergraduate	
-END 331E	Operations Research I	ENDE	Compulsory	4	152	Undergraduate	
-END 332E	Operations Research II	ENDE;END	Compulsory	5	242	Undergraduate	
+END 331E	Operations Research I	ENDE	Compulsory	4	86	Undergraduate	
+END 332E	Operations Research II	ENDE;END	Compulsory	5	72	Undergraduate	
 END 336	Ürün Geliştirme	END	Elective			Undergraduate	
 END 336E	Product Development	ENDE	Elective		49	Undergraduate	
 END 339	Proje Yönetimi	END	Elective		44	Undergraduate	
 END 339E	Project Management	ENDE	Elective		57	Undergraduate	
 END 341	İş Etüdü ve Dizaynı	END	Compulsory	5	75	Undergraduate	
-END 341E	Work Analysis and Design	ENDE	Compulsory	5	103	Undergraduate	
+END 341E	Work Analysis and Design	ENDE	Compulsory	5	26	Undergraduate	
 END 342E	Knowledge Based Systems	ENDE;END	Elective			Undergraduate	
 END 344	Davranış Bilimleri	END	Elective		46	Undergraduate	
 END 344E	Behavioral Sciences	ENDE	Elective			Undergraduate	
@@ -198,7 +198,7 @@ END 412E	Human Resources Management	ENDE	Compulsory	8	83	Undergraduate
 END 414	Bakım Yönetimi	END	Elective			Undergraduate	
 END 414E	Maintenance Management	ENDE	Elective			Undergraduate	
 END 421	Üretim Planlama ve Kontrol	END	Compulsory	5	93	Undergraduate	
-END 421E	Production Planning&Control	ENDE	Compulsory	5	173	Undergraduate	
+END 421E	Production Planning&Control	ENDE	Compulsory	5	72	Undergraduate	
 END 423	Yatırım Planlama	END	Elective		14	Undergraduate	
 END 423E	Investment Planning	ENDE;END	Elective			Undergraduate	
 END 424	Finansman Yönetimi	END	Elective			Undergraduate	
@@ -228,7 +228,7 @@ END 452	Satınalma Yönetimi	END	Elective		43	Undergraduate
 END 452E	Purchasing Management	ENDE	Elective			Undergraduate	
 END 453E	Indus.4.0 & Digital Transform.	ENDE;END	Elective		52	Undergraduate	
 END 454E	Energy Markets & Optimization	ENDE;END	Elective			Undergraduate	
-END 456E	Analytical Credit Risk Management	ENDE;END	Elective		123	Undergraduate	
+END 456E	Analytical Credit Risk Management	ENDE;END	Elective		62	Undergraduate	
 END 457E	Heuristic Optimization	ENDE;END	Elective			Undergraduate	
 END 458E	Nonlinear Optimization	ENDE;END	Elective			Undergraduate	
 END 460E	Human-Centered Artificial Intelligence	ENDE;END	Elective		41	Undergraduate	
@@ -311,14 +311,14 @@ END 627E	Bayesian Data Analysis	END	Elective			Graduate
 END 696	Bilimsel Araş., Etik ve Seminer	END	Elective		11	Graduate	
 HUK 201	İş Hukuku	Havuz	Havuz		732	Undergraduate	
 HUK 201E	Labor Law	SED	Compulsory	5	17	Undergraduate UOLP	
-HUK 211	Sosyal Güvenlik Hukuku	Havuz	Havuz		172	Undergraduate	
+HUK 211	Sosyal Güvenlik Hukuku	Havuz	Havuz		83	Undergraduate	
 HUK 212	Sendika.&Toplu İş Sözl.Hukuku	Havuz	Havuz			Undergraduate	
-HUK 213	İş Sağlığı ve Güvenliği Hukuku	Havuz	Havuz		396	Undergraduate	
+HUK 213	İş Sağlığı ve Güvenliği Hukuku	Havuz	Havuz		198	Undergraduate	
 HUK 214	Teknolojik Yeniliklerin Korunmasi	Havuz	Havuz		36	Undergraduate	
-HUK 215	Sözleşmeler Hukuku	Havuz	Havuz		167	Undergraduate	
+HUK 215	Sözleşmeler Hukuku	Havuz	Havuz		98	Undergraduate	
 HUK 216	Telekomünikasyon Hukuku	Havuz	Havuz			Undergraduate	
-HUK 217	AR-GE Hukuku	Havuz	Havuz		74	Undergraduate	
-HUK 218	Ticaret Hukuku	Havuz	Havuz		116	Undergraduate	
+HUK 217	AR-GE Hukuku	Havuz	Havuz		38	Undergraduate	
+HUK 218	Ticaret Hukuku	Havuz	Havuz		63	Undergraduate	
 IKE 501E	Microeconomics I	IKE	Elective		18	Graduate	
 IKE 502E	Microeconomics II	IKE	Elective		16	Graduate	
 IKE 503E	Macroeconomics I	IKE	Elective		20	Graduate	
@@ -378,39 +378,39 @@ IND 4901E	Industrial Engin. Design I	IND	Compulsory	7		Undergraduate KKTC
 IND 4902E	Industrial Engin. Design II	IND	Compulsory	8		Undergraduate KKTC	
 ISL 114E	Engineering Ethics	ISL	Compulsory	2	1	Undergraduate	
 ISL 121E	Int.to Management Eng.&Ethics	ISL	Compulsory	1	103	Undergraduate	
-ISL 213E	Statistics I	ISL	Compulsory	3	190	Undergraduate	online
-ISL 214E	Statistics II	ISL	Compulsory	4	167	Undergraduate	
-ISL 223E	Fundm.of Production Management	ISL	Compulsory	3	195	Undergraduate	
-ISL 224E	Cost Accounting	ISL	Compulsory	3	268	Undergraduate	online
-ISL 233E	Microeconomics	ISL	Compulsory	3	125	Undergraduate	
-ISL 234E	Management and Organization	ISL	Compulsory	4	212	Undergraduate	
-ISL 244E	Macroeconomics	ISL	Compulsory	4	133	Undergraduate	
-ISL 323E	Operations Research	ISL	Compulsory	5	262	Undergraduate	
-ISL 333E	Finance	ISL	Compulsory	4	229	Undergraduate	
+ISL 213E	Statistics I	ISL	Compulsory	3	33	Undergraduate	online
+ISL 214E	Statistics II	ISL	Compulsory	4	119	Undergraduate	
+ISL 223E	Fundm.of Production Management	ISL	Compulsory	3	29	Undergraduate	
+ISL 224E	Cost Accounting	ISL	Compulsory	3	106	Undergraduate	online
+ISL 233E	Microeconomics	ISL	Compulsory	3	25	Undergraduate	
+ISL 234E	Management and Organization	ISL	Compulsory	4	131	Undergraduate	
+ISL 244E	Macroeconomics	ISL	Compulsory	4	95	Undergraduate	
+ISL 323E	Operations Research	ISL	Compulsory	5	66	Undergraduate	
+ISL 333E	Finance	ISL	Compulsory	4	177	Undergraduate	
 ISL 334E	Quality for Engineers	ISL	Compulsory	5	182	Undergraduate	
 ISL 343E	Management Information Systems	ISL	Compulsory	6	173	Undergraduate	online
-ISL 344E	Strategic Manage. for Engin.	ISL	Compulsory	7	178	Undergraduate	
-ISL 353E	Marketing	ISL	Compulsory	5	283	Undergraduate	
+ISL 344E	Strategic Manage. for Engin.	ISL	Compulsory	7	33	Undergraduate	
+ISL 353E	Marketing	ISL	Compulsory	5	98	Undergraduate	
 ISL 354E	Managerial Decision Making	ISL	Elective		50	Undergraduate	
 ISL 355E	Econometrics	ISL	Elective		29	Undergraduate	
 ISL 360E	Quantitative Rsrch&DataAnlys.	ISL	Compulsory	6	189	Undergraduate	computer lab
 ISL 363E	Human Resources Management	ISL	Compulsory	5	178	Undergraduate	
-ISL 364E	Business Law	ISL	Compulsory	6	263	Undergraduate	
-ISL 374E	Management Eng. Design I	ISL	Compulsory	6	209	Undergraduate	
-ISL 384E	Production Planning&Control	ISL	Compulsory	6	177	Undergraduate	
+ISL 364E	Business Law	ISL	Compulsory	6	132	Undergraduate	
+ISL 374E	Management Eng. Design I	ISL	Compulsory	6	123	Undergraduate	
+ISL 384E	Production Planning&Control	ISL	Compulsory	6	120	Undergraduate	
 ISL 421E	Organizational Behavior	ISL	Elective		27	Undergraduate	
 ISL 432E	Simulation in Operations Mng.	ISL	Elective		44	Undergraduate	online
-ISL 433	İş Hukuku	ISL	Compulsory	8	157	Undergraduate	
+ISL 433	İş Hukuku	ISL	Compulsory	8	81	Undergraduate	
 ISL 435E	The World Economy at a Glance	ISL	Elective		44	Undergraduate	
 ISL 437E	Mod. Cross Sect. & Panel Data	ISL	Elective			Undergraduate	
 ISL 439E	Int.to Mach.Learn.with Bus.App	ISL	Elective		34	Undergraduate	
 ISL 443E	Project Design and Manag.	ISL	Compulsory	7	163	Undergraduate	
-ISL 445E	European Leadership for Sustainability Management	ISL	Elective		179	Undergraduate	
+ISL 445E	European Leadership for Sustainability Management	ISL	Elective		82	Undergraduate	
 ISL 447E	Gender and Sustainability in Economics , Business and Management	ISL	Elective		34	Undergraduate	
 ISL 448E	Optimization Models & App.	ISL	Elective			Undergraduate	
 ISL 450E	Productivity&Perf.Anl.in Prod.	ISL	Elective			Undergraduate	
 ISL 452E	Financial Inst.&Portfolio Mng.	ISL	Elective		36	Undergraduate	
-ISL 453E	Management Eng. Design II	ISL	Compulsory	7	209	Undergraduate	
+ISL 453E	Management Eng. Design II	ISL	Compulsory	7	44	Undergraduate	
 ISL 458E	Intellectual Property Law	ISL	Elective		24	Undergraduate	
 ISL 460E	E-Marketing	ISL	Elective		57	Undergraduate	
 ISL 462E	Turkish Economy	ISL	Elective		30	Undergraduate	
@@ -457,7 +457,7 @@ ISL 613	Sustain.Innov.&Enterpreneur.	ISL	Elective			Graduate
 ISL 613E	Sustain.Innov.&Enterpreneur.	ISL	Elective		14	Graduate	
 ISL 696E	Scien.Rese., Ethic&Seminar	ISL	Elective		10	Graduate	
 ISS 500E	Quantitative Decision Techniques	ISS	Elective			Graduate	
-ISS 501	Yöneticiler için İstatistik	ISS	Elective		46	Graduate	
+ISS 501	Yöneticiler için İstatistik	ISS	Elective		25	Graduate	
 ISS 501E	Management Statistics	ISS	Elective			Graduate	
 ISS 502	Üretim Yönetimi	ISS	Elective		27	Graduate	
 ISS 503E	Financial Accounting	ISS	Elective		37	Graduate	
@@ -477,7 +477,7 @@ ISS 524	Pazarlama Araştırması	ISS	Elective		16	Graduate	computer lab
 ISS 531E	International Finance	ISS	Elective			Graduate	
 ISS 532E	Integrated Marketing Communic.	ISS	Elective		17	Graduate	
 ISS 533	Sermaye Piyasası Hukuku	ISS	Elective			Graduate	
-ISS 534E	Financial Markets&Instutions	ISS	Elective		29	Graduate	
+ISS 534E	Financial Markets&Instutions	ISS	Elective		4	Graduate	
 ISS 535E	Sustainable Business Development	ISS	Elective			Graduate	
 ISS 537	Tahmin Teknikleri	ISS	Elective		5	Graduate	
 ISS 541E	Technology and Industrial Dynamic	ISS	Elective			Graduate	
@@ -506,7 +506,7 @@ ISS 609E	Selected Topics in Marketing Strategy	ISS	Elective			Graduate
 ISS 610E	Special Topics in Strategic Management	ISS	Elective			Graduate	
 ISS 611E	Special Topics in Entrepreneurship	ISS	Elective			Graduate	
 ISS 696E	Scien.Rese., Ethic&Seminar	ISS	Elective		4	Graduate	
-MAT 210E	Engineering Mathematics	ISL	Compulsory	3	124	Undergraduate	
+MAT 210E	Engineering Mathematics	ISL	Compulsory	3	44	Undergraduate	
 MHY 502E	Research & Development Management	MHY	Elective			Graduate	
 MHY 503E	Engineering Project Management	MHY	Elective			Graduate	
 MHY 504E	Managerial Decision Making	MHY	Elective		23	Graduate	
